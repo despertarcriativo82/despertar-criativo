@@ -66,14 +66,14 @@ def back(x):
     x = max(0.0, min(1.0, x)); c = 2.2
     return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 
-def draw_text_block(ctx, lines, t, y_center, start=0.05, stagger=0.17, gap=24, underline=True):
+def draw_text_block(ctx, lines, t, y_center, start=0.25, stagger=0.55, gap=24, underline=True):
     """Linhas entram rápido; destaques manuscritos 'saltam' e ganham traço verde."""
     heights = [s[2] - 2 * s[3] for s, _ in lines]
     total = sum(heights) + gap * (len(lines) - 1)
     y = y_center - total / 2
     for i, ((surf, w, h, pad), st) in enumerate(lines):
-        t0 = start + i * stagger + (0.12 if st in ("v", "c") else 0)
-        p = ease((t - t0) / 0.28)
+        t0 = start + i * stagger + (0.35 if st in ("v", "c") else 0)
+        p = ease((t - t0) / 0.75)
         if p > 0:
             x = 90 - pad
             ctx.save()
@@ -238,8 +238,8 @@ def frames_for(name, dur, spec):
     for f in range(n):
         t = f / FPS
         ctx.set_operator(cairo.OPERATOR_OVER)
-        # "punch-in" no corte: o quadro começa 6% maior e assenta
-        pz = 1 + 0.06 * (1 - ease(t / 0.22))
+        # entrada calma: o quadro assenta devagar (1,5%)
+        pz = 1 + 0.015 * (1 - ease(t / 0.9))
         ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(pz, pz); ctx.translate(-W / 2, -H / 2)
         if isinstance(spec, dict) and spec.get("fundo"):
             z = 1.0 + 0.10 * ease(t / dur)
@@ -255,7 +255,7 @@ def frames_for(name, dur, spec):
                 g = cairo.LinearGradient(0, 300, 0, 980)
                 g.add_color_stop_rgba(0, 0.06, 0.06, 0.06, 0.92); g.add_color_stop_rgba(0.7, 0.06, 0.06, 0.06, 0.7); g.add_color_stop_rgba(1, 0, 0, 0, 0)
                 ctx.set_source(g); ctx.rectangle(0, 0, W, 980); ctx.fill()
-                draw_text_block(ctx, lines, t, 600, start=-0.3 if name == "01" else 0.1)
+                draw_text_block(ctx, lines, t, 600, start=0.1 if name == "01" else 0.35)
             marca(ctx)
         elif spec == "FIM":
             bg(ctx)
@@ -278,13 +278,13 @@ def frames_for(name, dur, spec):
             bg(ctx)
             z = 1.0 + 0.035 * (t / dur)
             ctx.save(); ctx.translate(W / 2, 900); ctx.scale(z, z); ctx.translate(-W / 2, -900)
-            draw_text_block(ctx, lines, t, 900, start=-0.3 if name == "01" else 0.05)
+            draw_text_block(ctx, lines, t, 900, start=0.1 if name == "01" else 0.3)
             ctx.restore()
             marca(ctx)
         ctx.restore()
         # fade de entrada/saída da cena
-        fin = 1
-        fout = min(1, (dur - t) / 0.12) if spec != "FIM" else min(1, (dur - t) / 0.5)
+        fin = 1 if name == "01" else min(1, t / 0.35)
+        fout = min(1, (dur - t) / 0.45) if spec != "FIM" else min(1, (dur - t) / 0.8)
         a = 1 - min(fin, fout)
         if a > 0:
             ctx.set_source_rgba(*BG, a); ctx.paint()

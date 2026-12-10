@@ -9,7 +9,7 @@ import json, os, sys, subprocess, urllib.request, hashlib
 import numpy as np
 
 SR = 44100
-FOLGA_FALA = 0.55          # segundos de respiro depois de cada fala
+FOLGA_FALA = 1.0          # segundos de respiro depois de cada fala
 VOZ = {"stability": 0.55, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": True}
 
 

@@ -28,13 +28,13 @@ def extrair_json(txt):
 def problemas(r):
     erros = []
     cenas = r.get("cenas", [])
-    if not 6 <= len(cenas) <= 10:
-        erros.append(f"use entre 6 e 9 cenas (veio {len(cenas)})")
+    if not 5 <= len(cenas) <= 8:
+        erros.append(f"use entre 5 e 8 cenas (veio {len(cenas)})")
     if not cenas or cenas[-1].get("tipo") != "fim":
         erros.append("a última cena precisa ser {\"tipo\":\"fim\"}")
     total = sum(float(c.get("dur", 2.2)) for c in cenas)
-    if not 14 <= total <= 24:
-        erros.append(f"duração total {total:.1f}s fora de 15–22s")
+    if not 22 <= total <= 36:
+        erros.append(f"duração total {total:.1f}s fora de 22–36s")
     for n, c in enumerate(cenas, 1):
         if c.get("tipo") == "texto":
             if c.get("fundo") not in FUNDOS:
