@@ -1,0 +1,116 @@
+{
+ "slug": "ep-num-ja",
+ "tema": "O tempo que cabe num 'já': a máquina responde na hora, mas olhar de verdade leva tempo",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 2.1,
+   "fundo": "tela",
+   "linhas": [
+    {
+     "t": "A máquina faz tudo"
+    },
+    {
+     "t": "num já.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.3,
+   "fundo": "desenho",
+   "linhas": [
+    {
+     "t": "O filho levou a tarde"
+    },
+    {
+     "t": "inteira num desenho."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.2,
+   "fundo": "porta",
+   "linhas": [
+    {
+     "t": "O pai olhou de lado."
+    },
+    {
+     "t": "“Bonito. Já vi.”",
+     "estilo": "manuscrita"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.1,
+   "fundo": "olho",
+   "linhas": [
+    {
+     "t": "O filho calou"
+    },
+    {
+     "t": "sem reclamar.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.5,
+   "fundo": "janela",
+   "linhas": [
+    {
+     "t": "À noite, o pai sentou"
+    },
+    {
+     "t": "e olhou de verdade."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.3,
+   "fundo": "juntos",
+   "linhas": [
+    {
+     "t": "Olhar de verdade"
+    },
+    {
+     "t": "leva tempo.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.4,
+   "fundo": "caminho",
+   "linhas": [
+    {
+     "t": "O que importa"
+    },
+    {
+     "t": "não cabe"
+    },
+    {
+     "t": "num já.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 2.6
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "O que não cabe num já #shorts",
+  "legenda": "Tem coisa que a máquina entrega em segundos. E tem coisa que só existe quando alguém para pra ver. Qual foi a última vez que alguém olhou de verdade pra você?",
+  "hashtags_instagram": "#despertarcriativo #paiefilho #olharcriarmudar #criatividade #inteligenciaartificial #relacoes #evolucaopessoal #presenca",
+  "hashtags_tiktok": "#despertarcriativo #paiefilho #criatividade #presenca",
+  "hashtags_youtube": "#shorts #despertarcriativo #paiefilho #criatividade"
+ }
+}
