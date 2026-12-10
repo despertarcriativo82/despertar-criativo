@@ -6,9 +6,9 @@ on:
       tema:
         description: "Tema do episódio (vazio = próximo da lista de pautas)"
         required: false
-  # Produção automática: descomente quando a frequência for decidida.
-  # schedule:
-  #   - cron: "17 12 * * *"   # todo dia ~09h17 (Brasília)
+  # Produção automática diária.
+  schedule:
+    - cron: "23 9 * * *"   # todo dia às 06h23 (Brasília): vídeo pronto para aprovar de manhã
 
 permissions:
   contents: write

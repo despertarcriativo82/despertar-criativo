@@ -61,6 +61,9 @@ def main():
     tema = sys.argv[1]
     system = open(os.path.join(RAIZ, "agentes", "roteirista.md"), encoding="utf-8").read()
     anteriores = sorted(f for f in os.listdir(os.path.join(RAIZ, "roteiros")) if f.endswith(".json"))
+    if not tema.strip():
+        tema = ("escolha você um tema novo dentro do posicionamento do canal (evolução pessoal, "
+                "olhar · criar · mudar, design e IA como parte do mundo), diferente dos já feitos")
     pedido = f"Tema do episódio: {tema}\nEpisódios já feitos (não repita): {', '.join(anteriores)}"
     if len(sys.argv) > 3:
         antigo = open(sys.argv[2], encoding="utf-8").read()
