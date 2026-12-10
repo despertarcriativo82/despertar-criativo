@@ -60,6 +60,9 @@ def slugify(s):
 def main():
     tema = sys.argv[1]
     system = open(os.path.join(RAIZ, "agentes", "roteirista.md"), encoding="utf-8").read()
+    ref = os.path.join(RAIZ, "agentes", "referencias.md")
+    if os.path.exists(ref):
+        system += "\n\n---\n\n" + open(ref, encoding="utf-8").read()
     anteriores = sorted(f for f in os.listdir(os.path.join(RAIZ, "roteiros")) if f.endswith(".json"))
     if not tema.strip():
         tema = ("escolha você um tema novo dentro do posicionamento do canal (evolução pessoal, "

@@ -1,58 +1,68 @@
 {
  "slug": "ep-num-ja",
- "tema": "O tempo que cabe num 'já': a máquina responde na hora, mas olhar de verdade leva tempo",
+ "tema": "O desenho que ninguém olhou: celular x atenção ao filho",
  "cenas": [
   {
    "tipo": "texto",
-   "dur": 3.8,
-   "fundo": "tela",
-   "linhas": [
-    {
-     "t": "A máquina faz tudo"
-    },
-    {
-     "t": "num já.",
-     "estilo": "destaque"
-    }
-   ]
-  },
-  {
-   "tipo": "texto",
-   "dur": 3.8,
+   "dur": 3.6,
    "fundo": "desenho",
    "linhas": [
     {
-     "t": "O filho levou a tarde"
+     "t": "Pai, olha o que"
     },
     {
-     "t": "inteira num desenho."
-    }
-   ]
-  },
-  {
-   "tipo": "texto",
-   "dur": 3.8,
-   "fundo": "porta",
-   "linhas": [
-    {
-     "t": "O pai olhou de lado."
-    },
-    {
-     "t": "“Bonito. Já vi.”",
+     "t": "eu desenhei!",
      "estilo": "manuscrita"
     }
    ]
   },
   {
    "tipo": "texto",
-   "dur": 3.8,
+   "dur": 4.0,
+   "fundo": "tela",
+   "linhas": [
+    {
+     "t": "O pai respondeu"
+    },
+    {
+     "t": "sem tirar os olhos"
+    },
+    {
+     "t": "do celular.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.0,
    "fundo": "olho",
    "linhas": [
     {
-     "t": "O filho calou"
+     "t": "Disse “que lindo”"
     },
     {
-     "t": "sem reclamar.",
+     "t": "sem nem ver"
+    },
+    {
+     "t": "o desenho.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "porta",
+   "linhas": [
+    {
+     "t": "Com o tempo,"
+    },
+    {
+     "t": "o filho parou"
+    },
+    {
+     "t": "de mostrar.",
      "estilo": "destaque"
     }
    ]
@@ -60,13 +70,14 @@
   {
    "tipo": "texto",
    "dur": 3.8,
-   "fundo": "janela",
+   "fundo": "caminho",
    "linhas": [
     {
-     "t": "À noite, o pai sentou"
+     "t": "Criança não precisa"
     },
     {
-     "t": "e olhou de verdade."
+     "t": "de pai perfeito.",
+     "estilo": "destaque"
     }
    ]
   },
@@ -76,27 +87,24 @@
    "fundo": "juntos",
    "linhas": [
     {
-     "t": "Olhar de verdade"
+     "t": "Precisa de um pai"
     },
     {
-     "t": "leva tempo.",
+     "t": "que olhe.",
      "estilo": "destaque"
     }
    ]
   },
   {
    "tipo": "texto",
-   "dur": 4.2,
-   "fundo": "caminho",
+   "dur": 4.0,
+   "fundo": "desenho",
    "linhas": [
     {
-     "t": "O que importa"
+     "t": "Da próxima vez,"
     },
     {
-     "t": "não cabe"
-    },
-    {
-     "t": "num já.",
+     "t": "olhe o desenho.",
      "estilo": "destaque"
     }
    ]
@@ -107,8 +115,8 @@
   }
  ],
  "publicacao": {
-  "titulo_youtube": "O que não cabe num já #shorts",
-  "legenda": "Tem coisa que a máquina entrega em segundos. E tem coisa que só existe quando alguém para pra ver. Qual foi a última vez que alguém olhou de verdade pra você?",
+  "titulo_youtube": "Ele parou de mostrar os desenhos #shorts",
+  "legenda": "Ele chamou: \"Pai, olha o que eu desenhei!\". O pai disse \"que lindo\" sem tirar os olhos do celular. Com o tempo, ele parou de mostrar.\n\nHoje, quando seu filho chamar, olhe de verdade.",
   "hashtags_instagram": "#despertarcriativo #paiefilho #olharcriarmudar #criatividade #inteligenciaartificial #relacoes #evolucaopessoal #presenca",
   "hashtags_tiktok": "#despertarcriativo #paiefilho #criatividade #presenca",
   "hashtags_youtube": "#shorts #despertarcriativo #paiefilho #criatividade"
