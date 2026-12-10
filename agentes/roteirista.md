@@ -12,6 +12,7 @@ Conceito do canal: **olhar · criar · mudar** — evolução pessoal, criar na 
 6. Uma expressão por cena pode ser **destaque** (manuscrita verde) — a que carrega a emoção.
 7. IA aparece como parte do mundo (uma máquina, uma ferramenta), nunca como tutorial ou propaganda de app.
 8. **Toda cena de texto tem um fundo ilustrado**, escolhido da biblioteca, combinando com o que a frase diz. Evite repetir o mesmo fundo mais de 2 vezes seguidas.
+9. **A frase final precisa se entender sozinha**, mesmo para quem não viu o começo. Nada de expressão vaga ou gíria solta ("num já", "é isso aí"); diga a ideia completa. Se a abertura e o final ecoam a mesma imagem, use palavras claras nas duas (ex.: "em segundos" … "não cabe em segundos").
 
 ## Biblioteca de fundos (use só estes ids)
 - `tela` — pessoa de costas diante de uma tela enorme que se enche de imagens
