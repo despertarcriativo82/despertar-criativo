@@ -34,11 +34,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: echo "arquivo=$(python scripts/roteirista.py "${{ steps.tema.outputs.tema }}")" >> "$GITHUB_OUTPUT"
-      - name: Motor de vídeo
+      - name: Motor de vídeo (com narração e trilha)
         id: video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
         run: |
-          SLUG=$(python -c "import json;print(json.load(open('${{ steps.roteiro.outputs.arquivo }}'))['slug'])")
-          ROTEIRO=${{ steps.roteiro.outputs.arquivo }} SAIDA=saida python motor/motor.py render
+          SLUG=$(bash scripts/video.sh "${{ steps.roteiro.outputs.arquivo }}" | tail -n1)
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
       - name: Guardar roteiro e vídeo
         env:
