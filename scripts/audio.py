@@ -42,7 +42,11 @@ def tts(texto, destino):
 def narrar(roteiro, pasta):
     os.makedirs(pasta, exist_ok=True)
     r = json.load(open(roteiro, encoding="utf-8"))
-    tem_voz = bool(os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("ELEVENLABS_VOICE_ID"))
+    chave, voz = bool(os.environ.get("ELEVENLABS_API_KEY")), bool(os.environ.get("ELEVENLABS_VOICE_ID"))
+    tem_voz = chave and voz
+    status = "🎙️ narração ligada" if tem_voz else (
+        "🔇 sem narração: faltou " + " e ".join(n for n, ok in (("ELEVENLABS_API_KEY", chave), ("ELEVENLABS_VOICE_ID", voz)) if not ok))
+    open(os.path.join(pasta, "status.txt"), "w").write(status)
     falas, t = [], 0.0
     for i, c in enumerate(r["cenas"], 1):
         texto = texto_da_cena(c).strip()

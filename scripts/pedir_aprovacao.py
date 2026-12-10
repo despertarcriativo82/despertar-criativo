@@ -7,9 +7,12 @@ slug = r["slug"]
 url = f"https://github.com/{repo}/releases/download/{slug}/{slug}.mp4"
 falas = "\n".join("> " + " ".join(l["t"] for l in c["linhas"]) for c in r["cenas"] if c.get("tipo") == "texto")
 p = r["publicacao"]
+audio = open("saida/audio_status.txt").read().strip() if os.path.exists("saida/audio_status.txt") else ""
 corpo = f"""## 🎬 {slug}
 
 **▶️ Assistir o vídeo:** {url}
+
+{audio}
 
 **Roteiro**
 {falas}

@@ -61,8 +61,8 @@ jobs:
         if: steps.ep.outputs.cmd == '/ajustar' || steps.ep.outputs.cmd == '/refazer'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY || vars.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || secrets.ELEVENLABS_VOICE_ID }}
           PEDIDO: ${{ github.event.comment.body }}
         run: |
           gh issue comment $N --body "🔧 Refazendo o vídeo… volto em ~4 minutos."
