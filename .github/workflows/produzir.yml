@@ -1,0 +1,54 @@
+name: Produzir episódio
+
+on:
+  workflow_dispatch:
+    inputs:
+      tema:
+        description: "Tema do episódio (vazio = próximo da lista de pautas)"
+        required: false
+  # Produção automática: descomente quando a frequência for decidida.
+  # schedule:
+  #   - cron: "17 12 * * *"   # todo dia ~09h17 (Brasília)
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  produzir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+      - name: Escolher tema
+        id: tema
+        run: |
+          T="${{ github.event.inputs.tema }}"
+          if [ -z "$T" ]; then
+            T=$(grep -v '^#' pautas.md | grep -v '^\s*$' | head -n1 | sed 's/^- //')
+            sed -i "0,/^- /{/^- /d}" pautas.md
+          fi
+          echo "tema=$T" >> "$GITHUB_OUTPUT"
+      - name: Roteirista
+        id: roteiro
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo "arquivo=$(python scripts/roteirista.py "${{ steps.tema.outputs.tema }}")" >> "$GITHUB_OUTPUT"
+      - name: Motor de vídeo
+        id: video
+        run: |
+          SLUG=$(python -c "import json;print(json.load(open('${{ steps.roteiro.outputs.arquivo }}'))['slug'])")
+          ROTEIRO=${{ steps.roteiro.outputs.arquivo }} SAIDA=saida python motor/motor.py render
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+      - name: Guardar roteiro e vídeo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "despertar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add roteiros pautas.md && git commit -m "roteiro ${{ steps.video.outputs.slug }}" && git push || true
+          gh release create "${{ steps.video.outputs.slug }}" "saida/${{ steps.video.outputs.slug }}.mp4" \
+            --title "${{ steps.video.outputs.slug }}" --notes "Aguardando aprovação" --prerelease
+      - name: Pedir aprovação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/pedir_aprovacao.py "${{ steps.roteiro.outputs.arquivo }}"

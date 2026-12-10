@@ -1,0 +1,126 @@
+{
+ "slug": "ep02-cem-imagens",
+ "tema": "criar com IA",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 2.1,
+   "fundo": "tela",
+   "linhas": [
+    {
+     "t": "Ele pediu à máquina"
+    },
+    {
+     "t": "a imagem perfeita.",
+     "estilo": "destaque",
+     "tam": 130
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 1.9,
+   "fundo": "tela",
+   "linhas": [
+    {
+     "t": "Ela entregou"
+    },
+    {
+     "t": "cem.",
+     "estilo": "destaque",
+     "tam": 200
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.0,
+   "fundo": "olho",
+   "linhas": [
+    {
+     "t": "Todas bonitas."
+    },
+    {
+     "t": "Todas prontas."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.1,
+   "fundo": "janela",
+   "linhas": [
+    {
+     "t": "Nenhuma"
+    },
+    {
+     "t": "era dele.",
+     "estilo": "destaque",
+     "tam": 170
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.3,
+   "fundo": "desenho",
+   "linhas": [
+    {
+     "t": "Então pegou"
+    },
+    {
+     "t": "um lápis.",
+     "estilo": "destaque",
+     "tam": 160
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.4,
+   "fundo": "lampada",
+   "linhas": [
+    {
+     "t": "A ferramenta muda"
+    },
+    {
+     "t": "a velocidade."
+    },
+    {
+     "t": "Não o olhar.",
+     "estilo": "manuscrita",
+     "tam": 140
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.5,
+   "fundo": "caminho",
+   "linhas": [
+    {
+     "t": "O que ninguém"
+    },
+    {
+     "t": "gera por você:"
+    },
+    {
+     "t": "o porquê.",
+     "estilo": "destaque",
+     "tam": 180
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 2.6
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "Cem imagens perfeitas. Nenhuma era dele. #shorts",
+  "legenda": "A máquina entrega rápido. O porquê continua sendo seu. O que você criaria só com um lápis?",
+  "hashtags_instagram": "#despertarcriativo #criatividade #inteligenciaartificial #criar #olhar #reflexão",
+  "hashtags_tiktok": "#despertarcriativo #criatividade #ia",
+  "hashtags_youtube": "#shorts #despertarcriativo #criatividade"
+ }
+}

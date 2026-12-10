@@ -1,0 +1,73 @@
+name: Revisar episódio
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  revisar:
+    # só reage a comentários do dono do repositório em issues de aprovação
+    if: >-
+      github.event.comment.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'aprovacao') &&
+      startsWith(github.event.comment.body, '/')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Identificar episódio
+        id: ep
+        env:
+          COMENTARIO: ${{ github.event.comment.body }}
+          TITULO: ${{ github.event.issue.title }}
+        run: |
+          SLUG=$(echo "$TITULO" | sed 's/^Aprovar: //')
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "url=https://github.com/${{ github.repository }}/releases/download/$SLUG/$SLUG.mp4" >> "$GITHUB_OUTPUT"
+          CMD=$(printf '%s' "$COMENTARIO" | head -n1 | awk '{print $1}')
+          echo "cmd=$CMD" >> "$GITHUB_OUTPUT"
+
+      - name: Aprovar → Buffer
+        if: steps.ep.outputs.cmd == '/aprovar'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if python scripts/publicar.py "roteiros/${{ steps.ep.outputs.slug }}.json" "${{ steps.ep.outputs.url }}" > resultado.txt 2>&1; then
+            gh release edit "${{ steps.ep.outputs.slug }}" --prerelease=false --notes "Aprovado"
+            gh issue comment $N --body "✅ Aprovado e enviado para a fila do Buffer:
+          $(cat resultado.txt)"
+            gh issue close $N
+          else
+            gh issue comment $N --body "⚠️ Algo falhou ao enviar para o Buffer:
+          $(cat resultado.txt)"
+            exit 1
+          fi
+
+      - name: Descartar
+        if: steps.ep.outputs.cmd == '/descartar'
+        run: |
+          gh issue comment $N --body "🗑️ Descartado, nada foi publicado."
+          gh issue close $N --reason "not planned"
+
+      - uses: ./.github/actions/preparar
+        if: steps.ep.outputs.cmd == '/ajustar'
+      - name: Ajustar → novo roteiro e vídeo
+        if: steps.ep.outputs.cmd == '/ajustar'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEDIDO: ${{ github.event.comment.body }}
+        run: |
+          gh issue comment $N --body "🔧 Ajustando… volto em ~3 minutos."
+          F="roteiros/${{ steps.ep.outputs.slug }}.json"
+          python scripts/roteirista.py "ajuste" "$F" "${PEDIDO#/ajustar}" > /dev/null
+          ROTEIRO="$F" SAIDA=saida python motor/motor.py render
+          git config user.name "despertar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add roteiros && git commit -m "ajuste ${{ steps.ep.outputs.slug }}" && git push || true
+          gh release upload "${{ steps.ep.outputs.slug }}" "saida/${{ steps.ep.outputs.slug }}.mp4" --clobber
+          python scripts/pedir_aprovacao.py "$F"

@@ -1,0 +1,120 @@
+{
+ "slug": "ep01-ja-vou",
+ "tema": "escuta",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 2.3,
+   "linhas": [
+    {
+     "t": "O filho chamou o pai"
+    },
+    {
+     "t": "quatro vezes.",
+     "estilo": "destaque"
+    }
+   ],
+   "fundo": "porta"
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.3,
+   "linhas": [
+    {
+     "t": "E ouviu sempre"
+    },
+    {
+     "t": "a mesma resposta:"
+    },
+    {
+     "t": "“já vou.”",
+     "estilo": "manuscrita"
+    }
+   ],
+   "fundo": "porta"
+  },
+  {
+   "tipo": "ilustracao",
+   "dur": 2.6,
+   "legenda": "Ele esperou na porta.",
+   "id": "porta"
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.2,
+   "linhas": [
+    {
+     "t": "Na quinta vez,"
+    },
+    {
+     "t": "ele não chamou.",
+     "estilo": "destaque",
+     "tam": 140
+    }
+   ],
+   "fundo": "porta"
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.5,
+   "linhas": [
+    {
+     "t": "Não era urgente."
+    },
+    {
+     "t": "Era um"
+    },
+    {
+     "t": "desenho.",
+     "estilo": "destaque",
+     "tam": 160
+    }
+   ],
+   "fundo": "desenho"
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.6,
+   "linhas": [
+    {
+     "t": "Às vezes, o que"
+    },
+    {
+     "t": "parece pequeno"
+    },
+    {
+     "t": "é tudo.",
+     "estilo": "destaque",
+     "tam": 170
+    }
+   ],
+   "fundo": "olho"
+  },
+  {
+   "tipo": "texto",
+   "dur": 2.4,
+   "linhas": [
+    {
+     "t": "Antes do “já vou”,"
+    },
+    {
+     "t": "olhe.",
+     "estilo": "destaque",
+     "tam": 190
+    }
+   ],
+   "fundo": "lampada"
+  },
+  {
+   "tipo": "fim",
+   "dur": 2.8
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "Ele chamou quatro vezes #shorts",
+  "legenda": "Nem todo chamado é urgente. Alguns são só um desenho. Qual foi o último “já vou” que você disse?",
+  "hashtags_instagram": "#despertarcriativo #paiefilho #presença #olhar #reflexão #historiascurtas",
+  "hashtags_tiktok": "#despertarcriativo #paiefilho #reflexão",
+  "hashtags_youtube": "#shorts #despertarcriativo #reflexão"
+ }
+}
