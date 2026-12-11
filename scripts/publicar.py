@@ -53,13 +53,15 @@ def main():
     r = json.load(open(sys.argv[1], encoding="utf-8"))
     url = sys.argv[2]
     p = r["publicacao"]
-    aviso = "\n\nHistória fictícia · conteúdo feito com apoio de IA."
+    # Capa: quadro do fim da 1ª cena, quando a frase de abertura já está inteira na tela.
+    # O roteiro pode escolher outro momento com "capa_s" (segundos).
+    capa_ms = int(1000 * p.get("capa_s", r["cenas"][0]["dur"] - 0.6))
     posts = {
-        "instagram": {"text": p["legenda"] + aviso + "\n\n" + p["hashtags_instagram"],
+        "instagram": {"text": p["legenda"] + "\n\n" + p["hashtags_instagram"],
                       "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}},
         "tiktok": {"text": p["legenda"] + "\n\n" + p["hashtags_tiktok"],
                    "metadata": {"tiktok": {"isAiGenerated": True}}},
-        "youtube": {"text": p["legenda"] + aviso + "\n\n" + p["hashtags_youtube"],
+        "youtube": {"text": p["legenda"] + "\n\n" + p["hashtags_youtube"],
                     "metadata": {"youtube": {"type": "short", "title": p["titulo_youtube"][:100], "categoryId": "27",
                                              "madeForKids": False, "privacy": "public", "isAiGenerated": True}}},
     }
@@ -67,7 +69,7 @@ def main():
     for rede, post in posts.items():
         entrada = {"channelId": CANAIS[rede], "schedulingType": "automatic",
                    "mode": "customScheduled", "dueAt": proximo_horario(rede),
-                   "text": post["text"], "metadata": post["metadata"], "assets": [{"video": {"url": url}}]}
+                   "text": post["text"], "metadata": post["metadata"], "assets": [{"video": {"url": url, "metadata": {"thumbnailOffset": capa_ms}}}]}
         res = gql(MUTATION, {"input": entrada})
         dados = (res.get("data") or {}).get("createPost") or {}
         if "post" in dados:

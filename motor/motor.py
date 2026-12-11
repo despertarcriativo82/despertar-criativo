@@ -234,7 +234,6 @@ def frames_for(name, dur, spec):
         logo = build_lines([("DESPERTAR", B, 120)])
         cr = [text_surface(p, mont(120), col) for p, col in (("CR", CREME), ("IA", VERDE), ("TIVO", CREME))]
         tag = text_surface("olhar · criar · mudar", cav(84), VERDE_CLARO)
-        foot = text_surface("História fictícia · feito com apoio de IA", mont(28, "Medium"), (0x9D, 0x9B, 0x8A))
     for f in range(n):
         t = f / FPS
         ctx.set_operator(cairo.OPERATOR_OVER)
@@ -271,9 +270,6 @@ def frames_for(name, dur, spec):
             q = ease((t - 0.45) / 0.4)
             s, w, h, pad = tag
             ctx.save(); ctx.set_source_surface(s, (W - (w - 2 * pad)) / 2 - pad, 1040 - pad + (1 - q) * 30); ctx.paint_with_alpha(q); ctx.restore()
-            r = ease((t - 0.8) / 0.4)
-            s, w, h, pad = foot
-            ctx.save(); ctx.set_source_surface(s, (W - (w - 2 * pad)) / 2 - pad, 1500 - pad); ctx.paint_with_alpha(r * 0.9); ctx.restore()
         else:
             bg(ctx)
             z = 1.0 + 0.035 * (t / dur)
