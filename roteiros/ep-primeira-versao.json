@@ -1,0 +1,100 @@
+{
+ "slug": "ep-primeira-versao",
+ "tema": "a primeira versão nunca é a última",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 3.8,
+   "fundo": "desenho",
+   "linhas": [
+    {
+     "t": "A casa ficou torta."
+    },
+    {
+     "t": "Ele amassou o papel."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 3.8,
+   "fundo": "porta",
+   "linhas": [
+    {
+     "t": "O pai viu da porta."
+    },
+    {
+     "t": "Não disse \"refaça\"."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "desenho",
+   "linhas": [
+    {
+     "t": "Sentou ao lado."
+    },
+    {
+     "t": "Pegou outra folha."
+    },
+    {
+     "t": "Tentaram juntos.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "tela",
+   "linhas": [
+    {
+     "t": "Até a máquina erra"
+    },
+    {
+     "t": "antes de acertar."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "caminho",
+   "linhas": [
+    {
+     "t": "A primeira versão"
+    },
+    {
+     "t": "é só o começo.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "juntos",
+   "linhas": [
+    {
+     "t": "Da próxima vez,"
+    },
+    {
+     "t": "deixe tentar de novo."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 3.2
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "O desenho torto e a segunda folha #shorts",
+  "legenda": "Nem tudo que sai errado precisa ser jogado fora. Às vezes, a segunda folha é onde mora o melhor desenho. Qual foi a última coisa que você precisou tentar de novo?",
+  "hashtags_instagram": "#despertarcriativo #paternidade #pai #filhos #presenca #criatividade #evolucaopessoal",
+  "hashtags_tiktok": "#despertarcriativo #paternidade #pai #reflexao",
+  "hashtags_youtube": "#shorts #despertarcriativo #paternidade #reflexao"
+ }
+}

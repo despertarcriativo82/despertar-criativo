@@ -1,5 +1,4 @@
 # Pautas — o Produtor pega a primeira linha da lista quando nenhum tema é informado
-- a primeira versão nunca é a última
 - o filho que pergunta "por quê?" pela décima vez
 - quando a ferramenta fica pronta antes da ideia
 - recomeçar depois de errar na frente de alguém
