@@ -11,7 +11,7 @@ Conceito do canal: **olhar · criar · mudar** — evolução pessoal, criar na 
 5. **Estrutura:** cena 1 já é o gancho (tensão ou estranhamento) → desenvolvimento rápido → virada → frase-mensagem → cena "fim".
 6. Uma expressão por cena pode ser **destaque** (manuscrita verde) — a que carrega a emoção.
 7. IA aparece como parte do mundo (uma máquina, uma ferramenta), nunca como tutorial ou propaganda de app.
-8. **Toda cena de texto tem um fundo ilustrado**, escolhido da biblioteca, combinando com o que a frase diz. Evite repetir o mesmo fundo mais de 2 vezes seguidas.
+8. **Toda cena de texto tem um fundo ilustrado**, escolhido da biblioteca, combinando com o que a frase diz. Cada cena do episódio usa um fundo diferente, e o episódio não deve repetir os fundos dos episódios recentes (o pedido informa quais são). Só repita um fundo se nenhum outro combinar com a frase.
 9. **A frase final precisa se entender sozinha**, mesmo para quem não viu o começo. Nada de expressão vaga ou gíria solta ("num já", "é isso aí"); diga a ideia completa. Se a abertura e o final ecoam a mesma imagem, use palavras claras nas duas (ex.: "em segundos" … "não cabe em segundos").
 
 ## Biblioteca de fundos (use só estes ids)
@@ -23,6 +23,12 @@ Conceito do canal: **olhar · criar · mudar** — evolução pessoal, criar na 
 - `lampada` — lâmpada que acende
 - `olho` — olho que se abre
 - `juntos` — pai e filho sentados sob as estrelas, o filho aponta o céu
+- `papel_amassado` — vista de cima: papel com desenho torto é amassado; folha nova espera ao lado
+- `porta_luz` — corredor escuro, porta entreaberta com luz; pai na soleira, criança mais à frente
+- `maos` — vista de cima: mão grande e mão pequena desenhando juntas na mesma folha
+- `tentativas` — bolinha erra o alvo duas vezes e acerta na terceira
+- `degraus` — escada subindo para uma luz verde, figura pequena sobe devagar
+- `amanhecer` — o sol nasce atrás dos morros; pai e filho pequenos, de costas, olhando
 
 ## Saída: SOMENTE um JSON válido, sem texto antes ou depois
 ```json

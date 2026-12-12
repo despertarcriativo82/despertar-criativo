@@ -5,7 +5,8 @@ import json, os, re, sys, unicodedata, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELO = os.environ.get("MODELO", "claude-sonnet-5-5")
-FUNDOS = {"tela", "porta", "desenho", "janela", "caminho", "lampada", "olho", "juntos"}
+FUNDOS = {"tela", "porta", "desenho", "janela", "caminho", "lampada", "olho", "juntos",
+          "papel_amassado", "porta_luz", "maos", "tentativas", "degraus", "amanhecer"}
 PROIBIDO = re.compile(r"\b(eu sou|sou designer|meu trabalho|meu cliente|layout|designer)\b", re.I)
 
 
@@ -67,7 +68,17 @@ def main():
     if not tema.strip():
         tema = ("escolha você um tema novo dentro do posicionamento do canal (evolução pessoal, "
                 "olhar · criar · mudar, design e IA como parte do mundo), diferente dos já feitos")
+    # fundos dos 3 últimos episódios: o novo deve usar ilustrações diferentes
+    usados = []
+    for f in anteriores[-3:]:
+        try:
+            usados += [c.get("fundo") for c in json.load(open(os.path.join(RAIZ, "roteiros", f), encoding="utf-8"))["cenas"] if c.get("fundo")]
+        except Exception:
+            pass
     pedido = f"Tema do episódio: {tema}\nEpisódios já feitos (não repita): {', '.join(anteriores)}"
+    if usados:
+        pedido += ("\nFundos usados nos episódios recentes (evite repetir; prefira os que ficaram de fora e "
+                   "varie as cenas dentro do episódio): " + ", ".join(sorted(set(usados))))
     if len(sys.argv) > 3:
         antigo = open(sys.argv[2], encoding="utf-8").read()
         pedido += f"\n\nRoteiro atual:\n{antigo}\n\nAjuste pedido pelo dono do canal: {sys.argv[3]}\nMantenha o mesmo slug."

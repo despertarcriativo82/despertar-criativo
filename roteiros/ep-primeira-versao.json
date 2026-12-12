@@ -5,7 +5,7 @@
   {
    "tipo": "texto",
    "dur": 3.8,
-   "fundo": "desenho",
+   "fundo": "papel_amassado",
    "linhas": [
     {
      "t": "A casa ficou torta."
@@ -18,7 +18,7 @@
   {
    "tipo": "texto",
    "dur": 3.8,
-   "fundo": "porta",
+   "fundo": "porta_luz",
    "linhas": [
     {
      "t": "O pai viu da porta."
@@ -31,7 +31,7 @@
   {
    "tipo": "texto",
    "dur": 4.0,
-   "fundo": "desenho",
+   "fundo": "maos",
    "linhas": [
     {
      "t": "Sentou ao lado."
@@ -48,7 +48,7 @@
   {
    "tipo": "texto",
    "dur": 4.0,
-   "fundo": "tela",
+   "fundo": "tentativas",
    "linhas": [
     {
      "t": "Até a máquina erra"
@@ -61,7 +61,7 @@
   {
    "tipo": "texto",
    "dur": 4.2,
-   "fundo": "caminho",
+   "fundo": "degraus",
    "linhas": [
     {
      "t": "A primeira versão"
@@ -75,7 +75,7 @@
   {
    "tipo": "texto",
    "dur": 4.2,
-   "fundo": "juntos",
+   "fundo": "amanhecer",
    "linhas": [
     {
      "t": "Da próxima vez,"

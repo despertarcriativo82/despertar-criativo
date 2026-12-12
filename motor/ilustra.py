@@ -222,3 +222,125 @@ def juntos(ctx, t, dur):
 
 LIB = {"tela": tela, "porta": porta, "desenho": desenho, "janela": janela, "caminho": caminho,
        "lampada": lampada, "olho": olho, "juntos": juntos}
+
+# ---------- ilustrações novas (episódio 2 em diante) ----------
+def papel_amassado(ctx, t, dur):
+    """Vista de cima: um papel com a casa torta é amassado e vira bolinha; uma folha nova espera ao lado."""
+    fundo(ctx, (0.11, 0.1, 0.09), (0.06, 0.06, 0.055))
+    # folha nova à direita, esperando
+    ctx.save(); ctx.translate(790, 1350); ctx.rotate(0.08)
+    ctx.set_source_rgba(0, 0, 0, 0.4); ctx.rectangle(-190, -250, 400, 520, ); ctx.fill()
+    ctx.set_source_rgb(*CR); ctx.rectangle(-200, -260, 400, 520); ctx.fill(); ctx.restore()
+    u = ease((t - 0.3) / (dur * 0.6))          # 0 = papel aberto, 1 = bolinha
+    cx, cy = 400 + 120 * u, 1200 + 80 * u
+    w = 640 * (1 - u) + 230 * u; h = 800 * (1 - u) + 230 * u
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.1 + 0.9 * u)
+    ctx.set_source_rgba(0, 0, 0, 0.4); rr(ctx, -w / 2 + 10, -h / 2 + 14, w, h, 20 + 100 * u); ctx.fill()
+    ctx.set_source_rgb(*CR); rr(ctx, -w / 2, -h / 2, w, h, 20 + 100 * u); ctx.fill()
+    if u < 0.55:   # casa torta em verde
+        a = 1 - u / 0.55
+        ctx.set_source_rgba(*VD, a); ctx.set_line_width(10); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.move_to(-150, 120); ctx.line_to(-170, -40); ctx.line_to(-30, -170); ctx.line_to(110, -20); ctx.line_to(80, 130); ctx.close_path(); ctx.stroke()
+    else:          # dobras da bolinha
+        rnd = random.Random(5); ctx.set_source_rgba(0.55, 0.53, 0.45, 0.7); ctx.set_line_width(4)
+        for k in range(9):
+            ctx.move_to(rnd.uniform(-100, 100), rnd.uniform(-100, 100)); ctx.line_to(rnd.uniform(-100, 100), rnd.uniform(-100, 100)); ctx.stroke()
+    ctx.restore()
+    # mão que amassa, sai de cena
+    mx = 330 + 120 * u; my = 1500 - 160 * u + 400 * ease((t - dur * 0.7) / 0.6)
+    ctx.set_source_rgb(*SIL); rr(ctx, mx - 90, my, 180, 420, 80); ctx.fill()
+
+def porta_luz(ctx, t, dur):
+    """Corredor escuro, porta entreaberta com luz quente; o pai parado na soleira, a luz o chama."""
+    fundo(ctx, (0.09, 0.09, 0.085), (0.04, 0.04, 0.038))
+    # luz que escorre da porta
+    g = cairo.LinearGradient(W / 2, 700, W / 2, 1700); g.add_color_stop_rgba(0, 0.30, 0.76, 0.43, 0.55); g.add_color_stop_rgba(1, 0.075, 0.55, 0.21, 0.0)
+    pulse = 0.85 + 0.15 * math.sin(t * 2)
+    ctx.set_source_rgba(0.94, 0.93, 0.84, 0.95 * pulse); ctx.rectangle(380, 520, 320, 980); ctx.fill()   # vão da porta
+    ctx.set_source(g); ctx.move_to(380, 1500); ctx.line_to(700, 1500); ctx.line_to(1000, H); ctx.line_to(80, H); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgb(0.06, 0.06, 0.055); ctx.rectangle(300, 500, 80, 1000); ctx.fill(); ctx.rectangle(700, 500, 80, 1000); ctx.fill()  # batentes
+    ctx.rectangle(300, 440, 480, 80); ctx.fill()
+    # pai na soleira, de costas, cabeça virando
+    s = 0.62
+    cx, cy = 540 + 6 * math.sin(t * 1.2), 760
+    pessoa_costas(ctx, cx, cy, s)
+    # criança pequena sentada mais à frente, com a folha amassada
+    crianca(ctx, 540, 1480, 0.9)
+    ctx.set_source_rgb(*CR); ctx.arc(600, 1610, 26, 0, 2 * math.pi); ctx.fill()
+
+def maos(ctx, t, dur):
+    """Vista de cima: mão grande e mão pequena desenhando juntas na mesma folha nova."""
+    fundo(ctx, (0.11, 0.1, 0.09), (0.06, 0.06, 0.055))
+    ctx.save(); ctx.translate(W / 2, 1240); ctx.rotate(0.03)
+    ctx.set_source_rgba(0, 0, 0, 0.4); ctx.rectangle(-340, -440, 690, 900); ctx.fill()
+    ctx.set_source_rgb(*CR); ctx.rectangle(-350, -450, 690, 900); ctx.fill()
+    ctx.set_source_rgb(*VD); ctx.set_line_width(11); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    pts = []
+    for k in range(60):                                   # casa reta, traçada aos poucos
+        pass
+    seg = [((-180, 150), (-180, -50)), ((-180, -50), (-30, -180)), ((-30, -180), (120, -50)), ((120, -50), (120, 150)), ((120, 150), (-180, 150))]
+    total = ease((t - 0.2) / (dur * 0.8)) * len(seg)
+    last = (-180, 150)
+    for i, (a, b) in enumerate(seg):
+        f = max(0.0, min(1.0, total - i))
+        if f <= 0: break
+        last = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        ctx.move_to(*a); ctx.line_to(*last); ctx.stroke()
+    ctx.restore()
+    lx, ly = W / 2 + last[0], 1240 + last[1]
+    ctx.set_source_rgb(0.45, 0.45, 0.4); ctx.set_line_width(14); ctx.move_to(lx, ly); ctx.line_to(lx + 90, ly + 150); ctx.stroke()
+    ctx.set_source_rgb(*SIL); rr(ctx, lx + 60, ly + 120, 160, 300, 75); ctx.fill()          # mão do pai
+    ctx.set_source_rgb(0.45, 0.45, 0.4); ctx.move_to(lx - 150, ly - 30); ctx.line_to(lx - 100, ly + 70); ctx.stroke()
+    ctx.set_source_rgb(*SIL); rr(ctx, lx - 200, ly + 50, 100, 220, 48); ctx.fill()          # mão do filho
+
+def tentativas(ctx, t, dur):
+    """Uma bolinha tenta acertar o alvo: erra duas vezes, acerta na terceira."""
+    fundo(ctx, (0.08, 0.1, 0.09), (0.04, 0.05, 0.045))
+    tx, ty = 800, 920
+    glow(ctx, tx, ty, 260, 0.3)
+    for r, c in ((130, VD), (85, CR), (40, VD)):
+        ctx.set_source_rgb(*c); ctx.arc(tx, ty, r, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgb(*SIL); rr(ctx, 120, 1300, 260, 560, 100); ctx.fill()
+    ctx.arc(250, 1250, 70, 0, 2 * math.pi); ctx.fill()
+    alvos = [(560, 1060), (700, 1130), (tx, ty)]
+    seg = dur / 3.4
+    for i, (ex, ey) in enumerate(alvos):
+        t0 = 0.25 + i * seg; f = (t - t0) / (seg * 0.85)
+        if 0 <= f <= 1.6:
+            f1 = min(f, 1.0); x = 330 + (ex - 330) * f1; y = 1180 + (ey - 1180) * f1 - 260 * math.sin(math.pi * f1)
+            if f > 1.0 and i < 2: y += 300 * (f - 1.0) ** 2; x += 60 * (f - 1.0)
+            ctx.set_source_rgba(*CR, 1.0 if f <= 1.0 or i == 2 else max(0, 1 - (f - 1.0) * 1.7))
+            ctx.arc(x, y, 30, 0, 2 * math.pi); ctx.fill()
+    if t > 0.25 + 2 * seg + seg * 0.85:
+        glow(ctx, tx, ty, 420 * ease((t - (0.25 + 2 * seg + seg * 0.85)) / 0.5), 0.5)
+
+def degraus(ctx, t, dur):
+    """Escada de degraus subindo para uma luz verde; figura pequena sobe devagar."""
+    fundo(ctx, (0.09, 0.1, 0.09), (0.04, 0.045, 0.04))
+    glow(ctx, 880, 520, 620, 0.5)
+    n = 7
+    for k in range(n):
+        x = 60 + k * 140; y = 1700 - k * 150
+        ctx.set_source_rgb(0.12 + 0.01 * k, 0.12 + 0.01 * k, 0.11 + 0.01 * k); ctx.rectangle(x, y, 1100, 400); ctx.fill()
+        ctx.set_source_rgba(*VC, 0.35); ctx.rectangle(x, y, 140, 6); ctx.fill()
+    u = ease(t / (dur * 0.9)) * (n - 1.6)
+    k = int(u); f = u - k
+    px = 60 + k * 140 + 140 * f + 40; py = 1700 - k * 150 - 150 * f - 6
+    ctx.set_source_rgb(*SIL); ctx.arc(px, py - 190, 34, 0, 2 * math.pi); ctx.fill()
+    rr(ctx, px - 36, py - 150, 72, 150, 30); ctx.fill()
+
+def amanhecer(ctx, t, dur):
+    """Amanhecer: o sol nasce atrás dos morros; pai e filho pequenos, de costas, olhando."""
+    u = ease(t / (dur * 0.95))
+    top = (0.10 + 0.22 * u, 0.13 + 0.30 * u, 0.12 + 0.22 * u); bot = (0.07 + 0.55 * u, 0.09 + 0.50 * u, 0.07 + 0.25 * u)
+    fundo(ctx, top, bot)
+    sy = 1250 - 330 * u
+    glow(ctx, W / 2, sy, 900, 0.35 + 0.35 * u, CR)
+    ctx.set_source_rgb(*CR); ctx.arc(W / 2, sy, 120, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgb(0.06, 0.09, 0.07)
+    ctx.move_to(0, 1300); ctx.curve_to(260, 1180, 520, 1290, 760, 1210); ctx.curve_to(900, 1170, 1000, 1230, W, 1220); ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgb(*SIL)
+    pessoa_costas(ctx, 470, 1380, 0.5); crianca(ctx, 640, 1440, 0.62)
+
+LIB.update({"papel_amassado": papel_amassado, "porta_luz": porta_luz, "maos": maos,
+            "tentativas": tentativas, "degraus": degraus, "amanhecer": amanhecer})
