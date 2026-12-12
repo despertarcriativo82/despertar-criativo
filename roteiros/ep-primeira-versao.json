@@ -1,73 +1,85 @@
 {
  "slug": "ep-primeira-versao",
- "tema": "a primeira versão nunca é a última",
+ "tema": "IA no Brasil: mais da metade já usa; hábito de pedir a fonte (pesquisa IA na Vida Real, dez/2026)",
  "cenas": [
   {
    "tipo": "texto",
-   "dur": 3.8,
-   "fundo": "papel_amassado",
-   "linhas": [
-    {
-     "t": "A casa ficou torta."
-    },
-    {
-     "t": "Ele amassou o papel."
-    }
-   ]
-  },
-  {
-   "tipo": "texto",
-   "dur": 3.8,
-   "fundo": "porta_luz",
-   "linhas": [
-    {
-     "t": "O pai viu da porta."
-    },
-    {
-     "t": "Não disse \"refaça\"."
-    }
-   ]
-  },
-  {
-   "tipo": "texto",
    "dur": 4.0,
-   "fundo": "maos",
+   "fundo": "tela",
+   "fala": "[calmo] Mais da metade dos brasileiros já usa inteligência artificial.",
    "linhas": [
     {
-     "t": "Sentou ao lado."
+     "t": "Mais da metade"
     },
     {
-     "t": "Pegou outra folha."
+     "t": "dos brasileiros"
     },
     {
-     "t": "Tentaram juntos.",
+     "t": "já usa IA.",
      "estilo": "destaque"
     }
    ]
   },
   {
    "tipo": "texto",
-   "dur": 4.0,
-   "fundo": "tentativas",
+   "dur": 4.2,
+   "fundo": "lampada",
+   "fala": "E setenta e três por cento dos usuários tiram dúvidas com ela toda semana.",
    "linhas": [
     {
-     "t": "Até a máquina erra"
+     "t": "73% dos usuários"
     },
     {
-     "t": "antes de acertar."
+     "t": "tiram dúvidas com ela"
+    },
+    {
+     "t": "toda semana."
     }
    ]
   },
   {
    "tipo": "texto",
-   "dur": 4.2,
-   "fundo": "degraus",
+   "dur": 3.8,
+   "fundo": "olho",
+   "fala": "[sério] Só tem um detalhe... a IA também erra.",
    "linhas": [
     {
-     "t": "A primeira versão"
+     "t": "Só tem um detalhe:"
     },
     {
-     "t": "é só o começo.",
+     "t": "a IA também erra.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "tentativas",
+   "fala": "E erra com a mesma segurança de quando acerta.",
+   "linhas": [
+    {
+     "t": "E erra com a mesma"
+    },
+    {
+     "t": "segurança de"
+    },
+    {
+     "t": "quando acerta."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "caminho",
+   "fala": "[caloroso] Então, peça a fonte. Depois, abra e confira.",
+   "linhas": [
+    {
+     "t": "Então, peça a fonte."
+    },
+    {
+     "t": "Depois, confira.",
      "estilo": "destaque"
     }
    ]
@@ -76,12 +88,14 @@
    "tipo": "texto",
    "dur": 4.2,
    "fundo": "amanhecer",
+   "fala": "[suave] Uma pergunta a mais evita um erro.",
    "linhas": [
     {
-     "t": "Da próxima vez,"
+     "t": "Uma pergunta a mais"
     },
     {
-     "t": "deixe tentar de novo."
+     "t": "evita um erro.",
+     "estilo": "destaque"
     }
    ]
   },
@@ -91,10 +105,10 @@
   }
  ],
  "publicacao": {
-  "titulo_youtube": "O desenho torto e a segunda folha #shorts",
-  "legenda": "Nem tudo que sai errado precisa ser jogado fora. Às vezes, a segunda folha é onde mora o melhor desenho. Qual foi a última coisa que você precisou tentar de novo?",
-  "hashtags_instagram": "#despertarcriativo #paternidade #pai #filhos #presenca #criatividade #evolucaopessoal",
-  "hashtags_tiktok": "#despertarcriativo #paternidade #pai #reflexao",
-  "hashtags_youtube": "#shorts #despertarcriativo #paternidade #reflexao"
+  "titulo_youtube": "A IA erra com segurança: faça esta pergunta #shorts",
+  "legenda": "Mais da metade dos brasileiros já usa inteligência artificial, e 73% dos usuários tiram dúvidas com ela toda semana. Só que a IA também erra, e erra com a mesma segurança de quando acerta.\n\nO hábito que ajuda: peça a fonte e confira.\n\nQual foi a última coisa que você perguntou para uma IA?\n\nFonte: pesquisa IA na Vida Real (Talk/inovabra), divulgada pelo Mobile Time em 1/12/2026.",
+  "hashtags_instagram": "#despertarcriativo #inteligenciaartificial #ia #chatgpt #tecnologia #dicasdeia #aprendizado #olharcriarmudar",
+  "hashtags_tiktok": "#despertarcriativo #inteligenciaartificial #ia #chatgpt",
+  "hashtags_youtube": "#shorts #despertarcriativo #inteligenciaartificial #ia"
  }
 }

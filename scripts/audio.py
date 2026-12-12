@@ -5,7 +5,7 @@
 
 Sem ELEVENLABS_API_KEY/ELEVENLABS_VOICE_ID, o vídeo sai só com a trilha.
 A trilha é composta aqui (sem música de terceiros), então não gera bloqueio por direitos autorais."""
-import json, os, sys, subprocess, urllib.request, hashlib
+import re, json, os, sys, subprocess, urllib.request, urllib.error, hashlib
 import numpy as np
 
 SR = 44100
@@ -29,14 +29,32 @@ def texto_da_cena(c):
     return ""
 
 
+MODELOS = [m.strip() for m in os.environ.get("ELEVENLABS_MODELOS", "eleven_v4,eleven_v3,eleven_multilingual_v2").split(",") if m.strip()]
+_modelo_ok = {}
+
+
 def tts(texto, destino):
+    """Tenta o modelo mais expressivo primeiro; se a API recusar, cai para o próximo.
+    As tags de emoção ([calmo], [sério]...) só vão para v4/v3; no v2 são removidas."""
     voz = os.environ["ELEVENLABS_VOICE_ID"]
-    req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{voz}?output_format=mp3_44100_128",
-        data=json.dumps({"text": texto, "model_id": "eleven_multilingual_v2", "voice_settings": VOZ}).encode(),
-        headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r, open(destino, "wb") as f:
-        f.write(r.read())
+    ultimo = None
+    for modelo in ([_modelo_ok["m"]] if "m" in _modelo_ok else MODELOS):
+        expressivo = modelo in ("eleven_v4", "eleven_v3")
+        txt = texto if expressivo else re.sub(r"\[[^\]]*\]\s*", "", texto)
+        cfg = {"stability": 0.5, "similarity_boost": 0.75} if expressivo else VOZ
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voz}?output_format=mp3_44100_128",
+            data=json.dumps({"text": txt, "model_id": modelo, "voice_settings": cfg}).encode(),
+            headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r, open(destino, "wb") as f:
+                f.write(r.read())
+            _modelo_ok["m"] = modelo
+            return modelo
+        except urllib.error.HTTPError as e:
+            ultimo = f"{modelo}: HTTP {e.code} {e.read()[:160]!r}"
+            print("⚠️ TTS", ultimo, file=sys.stderr)
+    raise RuntimeError("Nenhum modelo de voz funcionou — " + str(ultimo))
 
 
 def narrar(roteiro, pasta):
@@ -52,7 +70,8 @@ def narrar(roteiro, pasta):
         texto = texto_da_cena(c).strip()
         if tem_voz and texto:
             arq = os.path.join(pasta, f"fala{i:02d}.mp3")
-            tts(texto, arq)
+            modelo = tts(texto, arq)
+            open(os.path.join(pasta, "status.txt"), "w").write(f"🎙️ narração ligada (modelo {modelo})")
             d = duracao(arq)
             c["dur"] = round(max(float(c.get("dur", 2.4)), d + FOLGA_FALA), 2)
             falas.append({"arquivo": arq, "inicio": round(t + 0.25, 3)})
