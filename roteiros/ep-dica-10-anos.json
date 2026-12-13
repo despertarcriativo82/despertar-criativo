@@ -1,0 +1,125 @@
+{
+ "slug": "ep-dica-10-anos",
+ "tema": "Dica prática de IA: pedir explicação para uma criança de 10 anos e depois perguntar o que ficou de fora",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "janela",
+   "fala": "[caloroso] Quer entender um assunto difícil sem sofrer?",
+   "linhas": [
+    {
+     "t": "Quer entender"
+    },
+    {
+     "t": "um assunto difícil"
+    },
+    {
+     "t": "sem sofrer?",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "papel_amassado",
+   "fala": "[calmo] Peça para a IA explicar como se você tivesse dez anos.",
+   "linhas": [
+    {
+     "t": "Peça: explique como"
+    },
+    {
+     "t": "se eu tivesse"
+    },
+    {
+     "t": "10 anos.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "porta_luz",
+   "fala": "De repente, o assunto fica simples, e abre uma porta.",
+   "linhas": [
+    {
+     "t": "De repente,"
+    },
+    {
+     "t": "o assunto fica"
+    },
+    {
+     "t": "simples.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "maos",
+   "fala": "[suave] Agora faça a segunda pergunta: o que você deixou de fora?",
+   "linhas": [
+    {
+     "t": "Agora pergunte:"
+    },
+    {
+     "t": "o que você"
+    },
+    {
+     "t": "deixou de fora?",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "degraus",
+   "fala": "Assim você vê o que a versão simples escondeu.",
+   "linhas": [
+    {
+     "t": "Assim você vê o que"
+    },
+    {
+     "t": "a versão simples"
+    },
+    {
+     "t": "escondeu.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "juntos",
+   "fala": "[caloroso] Entender de verdade é subir um degrau de cada vez.",
+   "linhas": [
+    {
+     "t": "Entender é subir"
+    },
+    {
+     "t": "um degrau"
+    },
+    {
+     "t": "de cada vez.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 3.2
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "Entenda qualquer assunto com 2 perguntas para a IA #shorts",
+  "legenda": "Uma dica simples para domingo: peça para a IA explicar o assunto como se você tivesse 10 anos. Depois faça a segunda pergunta: \"o que você deixou de fora?\"\n\nA primeira resposta dá clareza. A segunda mostra o que a versão simples escondeu.\n\nSobre qual assunto você vai testar isso?",
+  "hashtags_instagram": "#despertarcriativo #inteligenciaartificial #ia #chatgpt #dicasdeia #aprendizado #produtividade #olharcriarmudar",
+  "hashtags_tiktok": "#despertarcriativo #inteligenciaartificial #ia #dicasdeia",
+  "hashtags_youtube": "#shorts #despertarcriativo #inteligenciaartificial #ia"
+ }
+}

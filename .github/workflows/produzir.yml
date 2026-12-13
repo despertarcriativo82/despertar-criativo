@@ -22,8 +22,10 @@ jobs:
       - uses: ./.github/actions/preparar
       - name: Escolher tema
         id: tema
+        env:
+          TEMA_IN: ${{ github.event.inputs.tema }}
         run: |
-          T="${{ github.event.inputs.tema }}"
+          T="$TEMA_IN"
           if [ -z "$T" ]; then
             T=$(grep -v '^#' pautas.md | grep -v '^\s*$' | head -n1 | sed 's/^- //')
             sed -i "0,/^- /{/^- /d}" pautas.md
@@ -33,7 +35,8 @@ jobs:
         id: roteiro
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: echo "arquivo=$(python scripts/roteirista.py "${{ steps.tema.outputs.tema }}")" >> "$GITHUB_OUTPUT"
+          TEMA: ${{ steps.tema.outputs.tema }}
+        run: echo "arquivo=$(python scripts/roteirista.py "$TEMA")" >> "$GITHUB_OUTPUT"
       - name: Motor de vídeo (com narração e trilha)
         id: video
         env:
