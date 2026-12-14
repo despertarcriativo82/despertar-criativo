@@ -73,5 +73,6 @@ jobs:
           bash scripts/video.sh "$F"
           git config user.name "despertar-bot"; git config user.email "bot@users.noreply.github.com"
           git add roteiros && git commit -m "ajuste ${{ steps.ep.outputs.slug }}" && git push || true
+          gh release view "${{ steps.ep.outputs.slug }}" >/dev/null 2>&1 || gh release create "${{ steps.ep.outputs.slug }}" --title "${{ steps.ep.outputs.slug }}" --notes "Aguardando aprovação" --prerelease
           gh release upload "${{ steps.ep.outputs.slug }}" "saida/${{ steps.ep.outputs.slug }}.mp4" --clobber
           python scripts/pedir_aprovacao.py "$F"
