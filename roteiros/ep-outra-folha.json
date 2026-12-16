@@ -1,0 +1,95 @@
+{
+ "slug": "ep-outra-folha",
+ "tema": "Recomeçar depois de errar na frente de alguém",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "papel_amassado",
+   "linhas": [
+    {
+     "t": "O pai errou o desenho"
+    },
+    {
+     "t": "e amassou o papel."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "porta_luz",
+   "linhas": [
+    {
+     "t": "O filho esperava"
+    },
+    {
+     "t": "a bronca.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "maos",
+   "linhas": [
+    {
+     "t": "Então o pai pegou"
+    },
+    {
+     "t": "outra folha e disse:"
+    },
+    {
+     "t": "“Vamos de novo.”",
+     "estilo": "manuscrita"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "degraus",
+   "linhas": [
+    {
+     "t": "Ali o filho viu"
+    },
+    {
+     "t": "que errar"
+    },
+    {
+     "t": "não é o fim.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "juntos",
+   "linhas": [
+    {
+     "t": "Errou na frente"
+    },
+    {
+     "t": "de alguém?"
+    },
+    {
+     "t": "Recomece.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 3.2
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "O pai errou na frente do filho. E depois? #shorts",
+  "legenda": "Às vezes, o que mais ensina não é acertar de primeira, é o jeito de recomeçar quando alguém está olhando. Qual erro seu virou um bom recomeço?",
+  "hashtags_instagram": "#despertarcriativo #paternidade #paiefilho #recomecar #evolucaopessoal #reflexao #errar #presenca",
+  "hashtags_tiktok": "#despertarcriativo #paternidade #recomecar #reflexao",
+  "hashtags_youtube": "#shorts #despertarcriativo #paternidade #recomecar"
+ }
+}
