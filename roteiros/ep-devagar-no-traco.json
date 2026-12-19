@@ -1,0 +1,92 @@
+{
+ "slug": "ep-devagar-no-traco",
+ "tema": "a pressa de terminar e o prazer de fazer",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 3.8,
+   "fundo": "porta_luz",
+   "linhas": [
+    {
+     "t": "“Terminei, pai!”",
+     "estilo": "manuscrita"
+    },
+    {
+     "t": "Em dois minutos."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "papel_amassado",
+   "linhas": [
+    {
+     "t": "O traço saiu torto."
+    },
+    {
+     "t": "Ele amassou o papel."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "maos",
+   "linhas": [
+    {
+     "t": "O pai sentou junto."
+    },
+    {
+     "t": "E desenhou"
+    },
+    {
+     "t": "devagar.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "degraus",
+   "linhas": [
+    {
+     "t": "A graça estava"
+    },
+    {
+     "t": "em cada traço.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.6,
+   "fundo": "juntos",
+   "linhas": [
+    {
+     "t": "Quem só quer acabar"
+    },
+    {
+     "t": "perde o prazer"
+    },
+    {
+     "t": "de fazer.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 3.2
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "A pressa de terminar tira o prazer de fazer #shorts",
+  "legenda": "Às vezes a gente corre tanto para acabar que esquece de sentir o caminho. O desenho ficou torto, mas o momento ficou inteiro. Qual coisa você faria com mais calma se não tivesse pressa?",
+  "hashtags_instagram": "#despertarcriativo #paternidade #pai #filho #presenca #reflexao #desacelerar #criatividade",
+  "hashtags_tiktok": "#despertarcriativo #paternidade #reflexao #presenca",
+  "hashtags_youtube": "#shorts #despertarcriativo #paternidade #reflexao"
+ }
+}
