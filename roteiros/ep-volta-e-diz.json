@@ -1,0 +1,92 @@
+{
+ "slug": "ep-volta-e-diz",
+ "tema": "Pedir desculpa ao filho depois de errar: o pai que grita e volta",
+ "cenas": [
+  {
+   "tipo": "texto",
+   "dur": 4.2,
+   "fundo": "porta_luz",
+   "linhas": [
+    {
+     "t": "O pai gritou"
+    },
+    {
+     "t": "por causa de"
+    },
+    {
+     "t": "um copo de leite.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.0,
+   "fundo": "papel_amassado",
+   "linhas": [
+    {
+     "t": "O menino não falou."
+    },
+    {
+     "t": "Só amassou o papel."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 3.8,
+   "fundo": "degraus",
+   "linhas": [
+    {
+     "t": "Ele respirou fundo,"
+    },
+    {
+     "t": "e voltou.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.4,
+   "fundo": "maos",
+   "linhas": [
+    {
+     "t": "Sentou ao lado dele."
+    },
+    {
+     "t": "“Errei. Desculpa.”",
+     "estilo": "manuscrita"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "dur": 4.6,
+   "fundo": "juntos",
+   "linhas": [
+    {
+     "t": "O filho aprende"
+    },
+    {
+     "t": "o que o pai faz"
+    },
+    {
+     "t": "depois do erro.",
+     "estilo": "destaque"
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "dur": 3.2
+  }
+ ],
+ "publicacao": {
+  "titulo_youtube": "O pai gritou, mas depois voltou #shorts",
+  "legenda": "Errar com quem a gente ama acontece. O que fica na memória de uma criança é o que vem depois. Você já voltou para pedir desculpa a alguém?",
+  "hashtags_instagram": "#despertarcriativo #paternidade #paiefilho #desculpa #educacaoemocional #reflexao #familia",
+  "hashtags_tiktok": "#despertarcriativo #paternidade #paiefilho #reflexao",
+  "hashtags_youtube": "#shorts #despertarcriativo #paternidade #paiefilho"
+ }
+}
